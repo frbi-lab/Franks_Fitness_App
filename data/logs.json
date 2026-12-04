@@ -2707,6 +2707,103 @@
    },
    "sessionNote": "",
    "savedAt": "2026-11-29T17:17:49.628Z"
+  },
+  "2026-12-04": {
+   "date": "2026-12-04",
+   "week": 34,
+   "day": "Fr",
+   "entries": {
+    "A1": {
+     "name": "Klimmzug exzentrisch (nur ablassen)",
+     "target": "3x8",
+     "resistance": "Eigengewicht | 6 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen.",
+     "reps": [
+      "8",
+      "8",
+      "8"
+     ],
+     "note": "6s"
+    },
+    "A2": {
+     "name": "Kraniozervikale Flexion",
+     "target": "2x10",
+     "resistance": "duenne Handtuchrolle unter dem Hinterkopf (Eigengewicht)",
+     "reps": [
+      "10",
+      "10"
+     ],
+     "note": ""
+    },
+    "B1": {
+     "name": "Kurzhantel-Squat (Koffergriff)",
+     "target": "4x6-8",
+     "resistance": "2x30 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 2x2) | 4 s exzentrisch | ZUGHILFEN | + Gewichtsweste 15 kg (fuer Block 2 anlegen)",
+     "reps": [
+      "8",
+      "7",
+      "7",
+      "6"
+     ],
+     "note": ""
+    },
+    "B2": {
+     "name": "Band Lateral Raise (bis ~80°)",
+     "target": "3x12-15",
+     "resistance": "Band GELB (30-50 lbs) | 3 s exzentrisch, Stopp bei ca. 80 Grad | Gewichtsweste 15 kg anbehalten (kein An- und Ausziehen im Paar). Schulter-Ampel nicht gruen -> zurueck auf TUERKIS",
+     "reps": [
+      "13",
+      "12",
+      "11"
+     ],
+     "note": ""
+    },
+    "C1": {
+     "name": "Kurzhantel Floor Press (neutraler Griff)",
+     "target": "3x6-8",
+     "resistance": "2x24 kg gesamt je Hantel (Stange 2 kg + je Seite 1x5 + 3x2) | 3 s exzentrisch | Weste AUS",
+     "reps": [
+      "10",
+      "10",
+      "10"
+     ],
+     "note": "2x 21 kg"
+    },
+    "C2": {
+     "name": "Band Face Pull",
+     "target": "3x12-20",
+     "resistance": "Band ROT (50-125 lbs) | Ellbogen auf Schulterhoehe, nicht hoeher",
+     "reps": [
+      "20",
+      "20",
+      "20"
+     ],
+     "note": "40-80 lbs"
+    },
+    "D1": {
+     "name": "Langhantel Romanian Deadlift",
+     "target": "3x6-8",
+     "resistance": "Langhantel 61,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 3x2 + 2x0,5) | ZUGHILFEN, 3 s exzentrisch",
+     "reps": [
+      "9",
+      "10",
+      ""
+     ],
+     "note": ""
+    },
+    "D2": {
+     "name": "Band-Chest-Press stehend beidarmig",
+     "target": "3x10-15",
+     "resistance": "Band DUNKELGRUEN (60-170 lbs) | 3 s vor, 3 s exzentrisch | Haende maximal auf Schulterhoehe, einen weiteren halben Schritt vom Anker weg",
+     "reps": [
+      "12",
+      "",
+      ""
+     ],
+     "note": "50-125 verankert 3s"
+    }
+   },
+   "sessionNote": "Nach 1:03 h Training beendet",
+   "savedAt": "2026-12-04T16:25:40.492Z"
   }
  }
 }
