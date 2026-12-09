@@ -323,13 +323,13 @@ function renderEquip(s){
     host.appendChild(div);
   });
   const extra = [];
+  const exNames = s.blocks.flatMap(b => b.exercises.map(e => e.name)).join("|");
   if(s.day==="Fr") {
-    extra.push("Zwei Orte: Warm-up + Block 1 im DACHGESCHOSS (2-kg-Scheibe für Physio 2 mitnehmen), ab Block 2 im KELLER.");
-    extra.push("Kurzhanteln: eine Einstellung für Squat UND Floor Press. Langhantel: einmal umbauen (RDL → Rudern) vor Block 4.");
+    extra.push("Zwei Orte: Warm-up + Block 1 im DACHGESCHOSS (2-kg-Scheibe für Physio 2 und Handtuch mitnehmen), ab Block 2 im KELLER.");
+    extra.push("Kurzhanteln: 30 kg für den Squat, vor Block 3 auf das Floor-Press-Gewicht umstecken, vor Block 4 ABRÄUMEN. Langhantel: RDL, dann auf Rudern umbauen.");
   }
-  else if(s.day==="Do") extra.push("Langhantel-Tag: Scheiben für den RDL zwischen Block 1 und 2 ergänzen – einzige Umbau-Aktion.");
-  else extra.push("Kurzhantel-Tag: beide Hanteln tragen die ganze Einheit DIESELBE Last – kein Umstecken.");
-  extra.push("Kettlebell pro Einheit auf EINER Einstellung lassen.");
+  else if(/Treppen/.test(exNames)) extra.push("Treppenhaus: Gewichtsweste 15 kg, Pulsgurt. Danach Matte, Handtuch und Türrahmen für den Haltungsblock.");
+  else if(/Kraniozervikale|Dehnung/.test(exNames)) extra.push("Haltungsblock (ca. 8 min): Matte, flach gefaltetes Handtuch, freier Türrahmen. Keine Hanteln, kein Warm-up nötig.");
   host.insertAdjacentHTML("beforeend",
     `<div class="notice">${extra.map(esc).join("<br>")}</div>`);
   $("#rulesLine").textContent = PLAN.meta.rules;

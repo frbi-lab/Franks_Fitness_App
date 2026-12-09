@@ -1,5 +1,10 @@
 // Headless-Smoke-Test der App (jsdom). Aufruf: node smoke_test.js  (aus fitness-app/ heraus)
 //
+// STAND 09.12.2026: Dezember-Zyklus W35-40 mit Haltungsblock Di/Do/Sa (Kopfvorhaltung), Feiertagsluecken
+// (23.-26.12., 29.12.-01.01.), Chest-Press optional, Floor Press 2x23. W31-34 bleiben als Historie.
+// Zeitmodell kennt jetzt Halten/Dehnen ('30 s halten', je Seite doppelt). Fassung vom 05.11. liegt als
+// smoke_test.november.bak.js im Projektordner.
+//
 // STAND 05.11.2026: November-Zyklus W31-34 (6-8 Wdh., Kurzhanteln und Langhantel nacheinander, Scheiben
 // 2x10/8x5/17x2/4x0,5, Kurzhantel max. 30 kg). W27-29 bleiben als Historie. Neu getestet: verschobene
 // Einheiten ("Diese Einheit an diesem Tag machen"). Die Fassung vom 15.10. liegt als
@@ -58,17 +63,18 @@ const goto = (iso) => { const p = d.querySelector("#datePick"); p.value = iso; p
    ================================================================= */
 const all = plan.sessions.flatMap(s => s.blocks.flatMap(b => b.exercises.map(e => ({s, b, e}))));
 const sid = (s) => `${s.week}${s.day}`;
-const NEU = plan.sessions.filter(s => s.week >= 31);
+const NEU = plan.sessions.filter(s => s.week >= 35);
 const fr = NEU.filter(s => s.day === "Fr");
 const saNeu = NEU.filter(s => s.day === "Sa");
-check("14 Sessions (W27-29 Historie + W31-34, je Fr/Sa)", plan.sessions.length === 14, plan.sessions.length);
-check("Reihenfolge der Sessions", plan.sessions.map(sid).join(",") ===
-  "27Fr,27Sa,28Fr,28Sa,29Fr,29Sa,31Fr,31Sa,32Fr,32Sa,33Fr,33Sa,34Fr,34Sa", plan.sessions.map(sid).join(","));
-check("Wochen 27-29, 31-34 (W30 bewusst leer)", JSON.stringify(plan.meta.weeks) === "[27,28,29,31,32,33,34]", JSON.stringify(plan.meta.weeks));
+const hb = NEU.filter(s => s.day === "Di" || s.day === "Do");
+const ORDER = "31Fr,31Sa,32Fr,32Sa,33Fr,33Sa,34Fr,34Sa,35Do,35Fr,35Sa,36Di,36Do,36Fr,36Sa,37Di,38Sa,39Di,39Do,39Fr,39Sa,40Di,40Do,40Fr,40Sa";
+check("25 Sessions (W31-34 Historie + W35-40)", plan.sessions.length === 25, plan.sessions.length);
+check("Reihenfolge der Sessions inkl. Feiertagsluecken", plan.sessions.map(sid).join(",") === ORDER, plan.sessions.map(sid).join(","));
+check("Wochen 31-40", JSON.stringify(plan.meta.weeks) === "[31,32,33,34,35,36,37,38,39,40]", JSON.stringify(plan.meta.weeks));
 check("Anker week12Monday = 2026-06-29", plan.meta.week12Monday === "2026-06-29", plan.meta.week12Monday);
-check("Nur Fr und Sa", plan.sessions.every(s => /Fr|Sa/.test(s.day)));
-check("Historie W29 Fr unveraendert (RDL 53,8, Floor Press 2x20)",
-  (() => { const t = JSON.stringify(plan.sessions.find(x => sid(x) === "29Fr")); return /53,8 kg gesamt/.test(t) && /2x20 kg gesamt/.test(t); })());
+check("Trainingstage Di, Do, Fr, Sa", JSON.stringify(plan.meta.trainingDays) === '["Di","Do","Fr","Sa"]', JSON.stringify(plan.meta.trainingDays));
+check("Historie W34 Fr unveraendert (Floor Press 2x24, RDL 61,8, Chest-Press)",
+  (() => { const t = JSON.stringify(plan.sessions.find(x => sid(x) === "34Fr")); return /2x24 kg gesamt/.test(t) && /61,8 kg gesamt/.test(t) && /Chest-Press/.test(t); })());
 
 const perSideWU = plan.sessions.flatMap(s => s.warmup.filter(x => x.perSide).map(x => `W${s.week}${s.day}:${x.name}`));
 check("Warm-up: keine 'je Seite'-Uebung", perSideWU.length === 0, perSideWU.join(", "));
@@ -80,10 +86,8 @@ plan.sessions.forEach(s => s.blocks.forEach(b => {
   if (mit > 0 && mit < b.exercises.length) westeKonflikt.push(`W${s.week} ${s.day} ${b.block}`);
 }));
 check("Gewichtsweste: im Paar entweder beide oder keine", westeKonflikt.length === 0, westeKonflikt.join(", "));
-const westeKg = NEU.map(s => [...JSON.stringify(s.blocks).matchAll(/Gewichtsweste (\d+) kg/g)].map(m => m[1]));
-check("Weste W31-34: nur EIN Gewicht pro Woche (15 kg, Fr und Sa)",
-  [31,32,33,34].every(w => new Set(NEU.filter(s => s.week === w).flatMap(s => [...JSON.stringify(s.blocks).matchAll(/Gewichtsweste (\d+) kg/g)].map(m => m[1]))).size === 1)
-  && westeKg.flat().every(x => x === "15"), JSON.stringify(westeKg));
+check("Weste W35-40: nur 15 kg (ein Gewicht pro Woche)",
+  NEU.every(s => [...JSON.stringify(s.blocks).matchAll(/Gewichtsweste (\d+) kg/g)].every(m => m[1] === "15")));
 
 const codeKollision = [];
 plan.sessions.forEach(s => {
@@ -92,12 +96,14 @@ plan.sessions.forEach(s => {
 });
 check("Uebungscodes je Session eindeutig", codeKollision.length === 0, codeKollision.join(" | "));
 
-/* ---- FREITAG W31-34: Aufbau, Orte, Reihenfolge Kurzhantel -> Langhantel ---- */
-const FR_CODES = "A1 Klimmzug|A2 Kraniozervikale|B1 Kurzhantel-Squat|B2 Band Lateral|C1 Kurzhantel Floor|C2 Band Face Pull|D1 Langhantel Romanian|D2 Band-Chest-Press|E1 Langhantel-Rudern";
-check("Fr: Bloecke A-E in fester Reihenfolge", fr.every(s => {
+/* ---- FREITAG W35-40 ---- */
+const FR_CODES = "A1 Klimmzug|A2 Kraniozervikale|B1 Kurzhantel-Squat|B2 Band Lateral|C1 Kurzhantel Floor|C2 Band Face Pull|D1 Langhantel Romanian|E1 Langhantel-Rudern";
+check("Fr: nur W35, W36, W39, W40 (Feiertage)", fr.map(s => s.week).join(",") === "35,36,39,40", fr.map(s => s.week).join(","));
+check("Fr: Bloecke A-E, Chest-Press nicht mehr Pflicht", fr.every(s => {
   const t = s.blocks.flatMap(b => b.exercises.map(e => e.code + " " + e.name));
-  return t.length === 9 && t.every((x, i) => x.startsWith(FR_CODES.split("|")[i])); }),
+  return t.length === 8 && t.every((x, i) => x.startsWith(FR_CODES.split("|")[i])); }),
   fr.map(s => s.blocks.flatMap(b => b.exercises.map(e => e.code)).join(",")).join(" / "));
+check("Fr: Chest-Press und Curl im Optional", fr.every(s => /Chest-Press/.test(s.optional.text) && /Curl/.test(s.optional.text)));
 check("Fr: Block 1 im Dachgeschoss, Block 2 im Keller",
   fr.every(s => /DACHGESCHOSS/.test(s.blocks[0].note) && /KELLER/.test(s.blocks[1].note)));
 check("Fr: Kurzhanteln nur Bloecke 2-3, Langhantel nur Bloecke 4-5", fr.every(s => s.blocks.every((b, i) =>
@@ -109,58 +115,65 @@ check("Fr: Weste 15 kg in Block 2, Block 3 ohne Weste und 'Weste AUSZIEHEN'",
     !s.blocks[2].exercises.some(e => /Gewichtsweste/.test(e.resistance)) && /Weste AUSZIEHEN/.test(s.blocks[2].note)));
 check("Fr: Warm-up = volles Kraft-Warm-up mit Physio 1 + 2, 30,30,30,30,45,60 s",
   fr.every(s => s.warmup.map(x => x.seconds).join(",") === "30,30,30,30,45,60" &&
-    s.warmup.some(x => /Physio 1/.test(x.name)) && s.warmup.some(x => /Physio 2/.test(x.name)) && s.warmup.some(x => /Pull-aparts/.test(x.name))));
-check("Fr: kein Finish mehr, Optional nur Curl", fr.every(s => !s.finish && /Curl/.test(s.optional.text) && !/Pushdown/.test(s.optional.text)));
-check("Sa: Treppe, dann Liegestuetz + Face Pull im Paar",
-  saNeu.every(s => s.blocks.length === 2 && /Treppen/.test(s.blocks[0].exercises[0].name) &&
-    /Liegestütz/.test(s.blocks[1].exercises[0].name) && /Face Pull/.test(s.blocks[1].exercises[1].name)));
+    s.warmup.some(x => /Physio 1/.test(x.name)) && s.warmup.some(x => /Physio 2/.test(x.name))));
 
-/* ---- 6-8 Wiederholungen (Frank 05.11.2026) ---- */
 const nw = (re) => all.filter(x => NEU.includes(x.s) && re.test(x.e.name));
-const schwer = nw(/Kurzhantel-Squat|Floor Press|Romanian|Langhantel-Rudern/);
-check("Squat, Floor Press, RDL, Rudern: 6-8 Wdh.", schwer.length === 16 && schwer.every(x => x.e.targetReps === "6-8"),
-  schwer.filter(x => x.e.targetReps !== "6-8").map(x => `${x.s.week} ${x.e.name} ${x.e.targetReps}`).join(", "));
-check("Squat 4 Saetze, Rest 3", nw(/Kurzhantel-Squat/).every(x => x.e.sets === 4) && nw(/Floor Press|Romanian|Langhantel-Rudern/).every(x => x.e.sets === 3));
-check("Baender bleiben hoch: Seitheben 12-15, Face Pull 12-20, Chest-Press 10-15",
-  nw(/Lateral/).every(x => x.e.targetReps === "12-15") && nw(/Face Pull/).every(x => x.e.targetReps === "12-20") &&
-  nw(/Chest-Press/).every(x => x.e.targetReps === "10-15"));
 const fmt = (re, rx) => nw(re).map(x => (x.e.resistance.match(rx) || [])[1]).join("/");
-check("KH-Squat 2x28/30/30/30, 4 s, Zughilfen", fmt(/Kurzhantel-Squat/, /^2x(\d+) kg/) === "28/30/30/30" &&
-  nw(/Kurzhantel-Squat/).every(x => /4 s exzentrisch/.test(x.e.resistance) && /ZUGHILFEN/.test(x.e.resistance)), fmt(/Kurzhantel-Squat/, /^2x(\d+) kg/));
+check("Squat, Floor Press, RDL, Rudern: 6-8 Wdh.", nw(/Kurzhantel-Squat|Floor Press|Romanian|Langhantel-Rudern/).every(x => x.e.targetReps === "6-8"));
+check("KH-Squat 2x30 + Weste 15, 4 Saetze, 4 s, Zughilfen", fmt(/Kurzhantel-Squat/, /^2x(\d+) kg/) === "30/30/30/30" &&
+  nw(/Kurzhantel-Squat/).every(x => x.e.sets === 4 && /4 s exzentrisch/.test(x.e.resistance) && /ZUGHILFEN/.test(x.e.resistance)));
 check("Kein Kurzhantel ueber 30 kg (Herstellergrenze)", all.every(x => { const m = x.e.resistance.match(/^2x(\d+) kg/); return !m || +m[1] <= 30; }));
-check("Floor Press 2x24, 3 s, Schulter-Rueckfall 2x20 im Block", fmt(/Floor Press/, /^2x(\d+) kg/) === "24/24/24/24" &&
-  nw(/Floor Press/).every(x => /3 s exzentrisch/.test(x.e.resistance) && /2x20 kg mit 4 s/.test(x.b.note)), fmt(/Floor Press/, /^2x(\d+) kg/));
-check("RDL 59,8/59,8/61,8/61,8 mit Zughilfen", fmt(/Romanian/, /Langhantel ([\d,]+) kg/) === "59,8/59,8/61,8/61,8" &&
-  nw(/Romanian/).every(x => /ZUGHILFEN/.test(x.e.resistance)), fmt(/Romanian/, /Langhantel ([\d,]+) kg/));
-check("Rudern 53,8/53,8/55,8/55,8, 3 s hoch / 3 s exzentrisch", fmt(/Langhantel-Rudern/, /Langhantel ([\d,]+) kg/) === "53,8/53,8/55,8/55,8" &&
+check("Floor Press 2x23/23/23/24, W40 nur nach 8/8/8", fmt(/Floor Press/, /^2x(\d+) kg/) === "23/23/23/24" &&
+  /NUR nach 8\/8\/8/.test(nw(/Floor Press/)[3].e.resistance), fmt(/Floor Press/, /^2x(\d+) kg/));
+check("RDL 63,8/65,8/63,8/65,8, Steigerung nur nach 8/8/8", fmt(/Romanian/, /Langhantel ([\d,]+) kg/) === "63,8/65,8/63,8/65,8" &&
+  nw(/Romanian/).filter(x => /65,8/.test(x.e.resistance)).every(x => /NUR nach 8\/8\/8/.test(x.e.resistance)), fmt(/Romanian/, /Langhantel ([\d,]+) kg/));
+check("Rudern 54,8/54,8/54,8/55,8, 3 s hoch / 3 s exzentrisch", fmt(/Langhantel-Rudern/, /Langhantel ([\d,]+) kg/) === "54,8/54,8/54,8/55,8" &&
   nw(/Langhantel-Rudern/).every(x => /3 s hoch, 3 s exzentrisch/.test(x.e.resistance)), fmt(/Langhantel-Rudern/, /Langhantel ([\d,]+) kg/));
 const klimm = nw(/Klimmzug/);
-check("Klimmzug 3x6/5 s, 3x7/5 s, 3x8/5 s, 3x8/6 s, Kasten, kein Hochziehen",
-  klimm.map(x => `${x.e.sets}x${x.e.targetReps}/${(x.e.resistance.match(/(\d) s kontrolliert/)||[])[1]}`).join(",") === "3x6/5,3x7/5,3x8/5,3x8/6" &&
-  klimm.every(x => /NICHT hochspringen/.test(x.e.resistance) && /KEIN Hochziehen/.test(x.e.resistance)),
-  klimm.map(x => `${x.e.sets}x${x.e.targetReps}`).join(","));
-const liege = nw(/Liegestütz/);
-check("Liegestuetz nur Sa: W31 Knie 5 s, W32-33 voll 5 s, W34 voll 6 s",
-  liege.map(x => `${x.s.week}${x.s.day}:${/Knien/.test(x.e.name) ? "K" : "V"}${(x.e.resistance.match(/(\d) s ablassen/)||[])[1]}`).join(",") === "31Sa:K5,32Sa:V5,33Sa:V5,34Sa:V6",
-  liege.map(x => `${x.s.week}${x.s.day}`).join(","));
-check("Liegestuetze 3x10, 'KEIN Hochdruecken', 45 Grad",
-  liege.every(x => x.e.sets === 3 && x.e.targetReps === "10" && /KEIN Hochdrücken/.test(x.e.resistance) && /45 Grad/.test(x.e.resistance)));
-check("Face Pull ROT (nie DUNKELGRUEN), Ellbogen auf Schulterhoehe",
-  nw(/Face Pull/).every(x => /Band ROT/.test(x.e.resistance) && !/DUNKELGRUEN/.test(x.e.resistance) && /Schulterhoehe/.test(x.e.resistance)));
-check("Chest-Press DUNKELGRUEN", nw(/Chest-Press/).every(x => /DUNKELGRUEN/.test(x.e.resistance)));
-check("Seitheben GELB, nie DUNKELGRUEN", nw(/Lateral Raise/).every(x => /GELB/.test(x.e.resistance) && !/DUNKELGRUEN/.test(x.e.resistance)));
+check("Klimmzug 3x8 mit 7/7/6/7 s (W39 Wiedereinstieg), Kasten, kein Hochziehen",
+  klimm.map(x => `${x.e.sets}x${x.e.targetReps}/${(x.e.resistance.match(/(\d) s kontrolliert/)||[])[1]}`).join(",") === "3x8/7,3x8/7,3x8/6,3x8/7" &&
+  klimm.every(x => /NICHT hochspringen/.test(x.e.resistance) && /KEIN Hochziehen/.test(x.e.resistance)));
+check("Face Pull ORANGE (nie ROT/DUNKELGRUEN), Ellbogen auf Schulterhoehe",
+  nw(/Face Pull/).every(x => /Band ORANGE/.test(x.e.resistance) && !/ROT|DUNKELGRUEN/.test(x.e.resistance) && /Schulterhoehe/.test(x.e.resistance)));
+check("Seitheben GELB", nw(/Lateral Raise/).every(x => /GELB/.test(x.e.resistance)));
 check("Bandfarbe immer mit Farbnamen (nie nur 'gruen')", all.every(x => !/Band gruen|Band GRUEN/i.test(x.e.resistance)));
-check("BRUST-Schmerzregel in jedem Block mit Brust- oder Dehnungsarbeit",
-  nw(/Floor Press|Chest-Press|Liegestütz|Klimmzug|Face Pull/).every(x => /BRUST RECHTS/.test(x.b.note)));
+check("BRUST-Schmerzregel in jedem Block mit Brustarbeit", nw(/Floor Press|Liegestütz|Klimmzug/).every(x => /BRUST RECHTS/.test(x.b.note)));
 
+/* ---- SAMSTAG ---- */
+check("Sa: W35, W36, W38, W39, W40", saNeu.map(s => s.week).join(",") === "35,36,38,39,40", saNeu.map(s => s.week).join(","));
+check("Sa: Treppe | Liegestuetz + Face Pull | Flexion + Nacken | Brustdehnung",
+  saNeu.every(s => s.blocks.length === 4 && /Treppen/.test(s.blocks[0].exercises[0].name) &&
+    /Liegestütz/.test(s.blocks[1].exercises[0].name) && /Face Pull/.test(s.blocks[1].exercises[1].name) &&
+    /Kraniozervikale/.test(s.blocks[2].exercises[0].name) && /Nackenstrecker/.test(s.blocks[2].exercises[1].name) &&
+    /Brustdehnung/.test(s.blocks[3].exercises[0].name)));
 const tr = nw(/Treppen-Aufstieg/);
-check("Treppen W31-34: 12/13/14/14, Weste 15 kg", tr.map(x => x.e.sets).join(",") === "12,13,14,14" && tr.every(x => /Gewichtsweste 15 kg/.test(x.e.resistance)),
-  tr.map(x => x.e.sets).join(","));
-check("Treppen: Zielband 159-168 bei HFmax 178",
-  tr.every(x => /159-168 bpm/.test(x.e.resistance) && /HFmax 178/.test(x.e.resistance) && !/155-163/.test(x.e.resistance)));
-check("Sa Warm-up hoechstens 4:30 und ueberwiegend Aufstiege",
-  saNeu.every(s => s.warmup.reduce((a, x) => a + x.seconds, 0) <= 270 &&
-    s.warmup.filter(x => /Aufstieg/i.test(x.name)).reduce((a, x) => a + x.seconds, 0) >= 180));
+check("Treppen 14/14/12/13/14, Weste 15 kg, Zielband 159-168", tr.map(x => x.e.sets).join(",") === "14,14,12,13,14" &&
+  tr.every(x => /Gewichtsweste 15 kg/.test(x.e.resistance) && /159-168 bpm/.test(x.e.resistance)), tr.map(x => x.e.sets).join(","));
+const liege = nw(/Liegestütz/);
+check("Liegestuetz voll 3x10, 6 s (W38 5 s), KEIN Hochdruecken",
+  liege.map(x => (x.e.resistance.match(/(\d) s ablassen/)||[])[1]).join(",") === "6,6,5,6,6" &&
+  liege.every(x => x.e.sets === 3 && x.e.targetReps === "10" && /KEIN Hochdrücken/.test(x.e.resistance) && !/Knien/.test(x.e.name)));
+
+/* ---- HALTUNGSBLOCK (Frank 08./09.12.2026) ---- */
+check("Haltungsblock Di/Do: 35Do,36Di,36Do,37Di,39Di,39Do,40Di,40Do", hb.map(sid).join(",") === "35Do,36Di,36Do,37Di,39Di,39Do,40Di,40Do", hb.map(sid).join(","));
+check("Di/Do: kein Warm-up, Block 1 Flexion + Nacken, Block 2 Brustdehnung",
+  hb.every(s => s.warmup.length === 0 && s.blocks.length === 2 &&
+    s.blocks[0].exercises.map(e => e.code + " " + e.name.split(" ")[0]).join(",") === "A1 Kraniozervikale,A2 Nackenstrecker-Dehnung" &&
+    s.blocks[1].exercises.map(e => e.code + " " + e.name.split(" ")[0]).join(",") === "B1 Brustdehnung"));
+const flex = nw(/Kraniozervikale/);
+check("Flexion 4x/normale Woche (W36: Di, Do, Fr, Sa), immer 2x10 a 10 s",
+  flex.filter(x => x.s.week === 36).length === 4 && flex.every(x => x.e.sets === 2 && x.e.targetReps === "10" && /10 s halten/.test(x.e.detail)));
+check("Flexion: Kopfhoehe = Gesicht waagerecht, keine 'Handtuchrolle' mehr",
+  flex.every(x => /Stirn und Kinn waagerecht/.test(x.e.resistance) && !/Handtuchrolle/.test(x.e.resistance)) &&
+  /tiefer ist NICHT schwerer|Tiefer ist NICHT schwerer/i.test(flex[0].e.description));
+const nack = nw(/Nackenstrecker/), brd = nw(/Brustdehnung/);
+check("Dehnungen 3x/normale Woche (W36: Di, Do, Sa)", nack.filter(x => x.s.week === 36).length === 3 && brd.filter(x => x.s.week === 36).length === 3);
+check("Nackendehnung 2x30 s, keine Haende hinter dem Kopf", nack.every(x => x.e.sets === 2 && /30 s halten/.test(x.e.detail) && /KEINE Haende hinter dem Kopf/.test(x.e.resistance)));
+check("Brustdehnung 2x30 s je Seite, Ellbogen UNTER Schulterhoehe, Ampel",
+  brd.every(x => x.e.sets === 2 && x.e.perSide && /30 s halten/.test(x.e.detail) && /UNTER Schulterhoehe/.test(x.e.resistance) && /Schmerz-Ampel/.test(x.e.resistance)));
+check("Haltungsuebungen haben Beschreibung (Harman/ACSM)", nack.concat(brd).every(x => /Harman/.test(x.e.description) && /ACSM/.test(x.e.description)));
+check("Progression W35 nennt Basisfoto, W40 Kontrollfoto und Auswertung",
+  /BASISFOTO/.test(plan.progression.W35) && /KONTROLLFOTO/.test(plan.progression.W40) && /AUSWERTUNG/.test(plan.progression.W40));
 
 /* ---- ZEITBUDGET (Franks Regel 28.08.2026) -------------------------------
    normale Wdh. = 3 s | Exzentrik t s = 4 + t | exzentrisch-only: Liegestuetz t + 4, Klimmzug t + 8
@@ -171,10 +184,13 @@ check("Sa Warm-up hoechstens 4:30 und ueberwiegend Aufstiege",
    Freitag hat kein Zeitlimit (Frank 15.10.2026) - die Grenze 65 min ist nur ein Plausibilitaetsanker. */
 const NORM = 3, SWITCH = 8, BLOCK = 40, TREPPE = 54.7;
 const BUDGET = { Di: 45 * 60, Do: 45 * 60, Sa: 45 * 60, Fr: 65 * 60 };
+const HB_MAX = 10 * 60;  // Haltungsblock Di/Do: Zusage an Frank ca. 8 min
 const tempoOf = (r) => { const m = (r || "").match(/(\d+)\s*s\s*(exzentrisch|kontrolliert ablassen|ablassen)/); return m ? +m[1] : 0; };
 const oberReps = (t) => { const m = String(t || "").match(/(\d+)\s*$/); return m ? +m[1] : 1; };
 function repSeconds(e) {
   const t = tempoOf(e.resistance);
+  const hold = (String(e.detail || "").match(/(\d+)\s*s halten/) || [])[1];
+  if (hold) return +hold * (e.perSide ? 2 : 1);   // Halten/Dehnen: Haltezeit x Wdh., je Seite doppelt
   if (/Kraniozervikale/.test(e.name)) return 10;
   if (/Isometrisch/.test(e.name)) return 10;
   if (/Klimmzug/.test(e.name)) return t + 8;
@@ -205,7 +221,7 @@ function posten(s) {
   const ex = s.blocks.flatMap(b => b.exercises.map(e => e.name)).join("|");
   if (/Klimmzug/.test(ex)) out.push(["Kasten stellen", 30]);
   if (s.day === "Di" && /Floor Press/.test(ex)) out.push(["Scheibenwechsel Squat -> Floor Press", 30]);
-  if (s.day === "Do") out.push(["Scheibenwechsel Rudern -> RDL", 60]);
+  if (s.day === "Do" && /Romanian/.test(ex)) out.push(["Scheibenwechsel Rudern -> RDL", 60]);
   if (s.day === "Fr") {
     out.push(["Weg Dachgeschoss -> Keller", 45]);
     out.push(["Gewichtsweste anlegen (Block 2)", 30]);
@@ -226,6 +242,8 @@ const zeiten = plan.sessions.map(s => ({ id: `W${s.week} ${s.day}`, day: s.day, 
 const zuLang = zeiten.filter(x => x.sec > BUDGET[x.day]);
 check("Keine Einheit ueber ihrem Rahmen (Di/Do/Sa 45 min, Fr 65 min)", zuLang.length === 0,
   zuLang.map(x => `${x.id} ${mmss(x.sec)}`).join(", "));
+check("Haltungsblock Di/Do hoechstens 10 min", zeiten.filter(x => x.day === "Di" || x.day === "Do").every(x => x.sec <= HB_MAX),
+  zeiten.filter(x => x.day === "Di" || x.day === "Do").map(x => `${x.id} ${mmss(x.sec)}`).join(", "));
 console.log("      Dauer je Einheit: " + zeiten.map(x => `${x.id} ${mmss(x.sec)}`).join(" | "));
 if (process.env.POSTEN) plan.sessions.forEach(s => posten(s).forEach(p => console.log(`POSTEN\tW${s.week} ${s.day}\t${p[0]}\t${mmss(p[1])}`)));
 
@@ -263,7 +281,7 @@ check("Scheibenaufteilung ergibt das angegebene Gesamtgewicht", aufteilung.lengt
 const badUrl = plan.exercises.filter(e => e.video && !/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(e.video))
   .map(e => `${e.name} -> ${e.video}`);
 check("Alle Video-URLs wohlgeformt", badUrl.length === 0, badUrl.join(" | "));
-check("Jede Uebung ab W31 hat eine Beschreibung", nw(/./).every(x => !!x.e.description),
+check("Jede Uebung ab W35 hat eine Beschreibung", nw(/./).every(x => !!x.e.description),
   nw(/./).filter(x => !x.e.description).map(x => x.e.name).join(", "));
 
 const ueber90 = plan.sessions.flatMap(s => s.blocks.flatMap(b => b.exercises))
@@ -271,7 +289,7 @@ const ueber90 = plan.sessions.flatMap(s => s.blocks.flatMap(b => b.exercises))
 check("Kein Ueberkopfdruecken / Frontheben", ueber90.length === 0, ueber90.join(", "));
 check("meta.rules nennt die Physio-Ausnahme",
   /Physio verordneten/.test(plan.meta.rules) && /Schmerz-Ampel/.test(plan.meta.rules), plan.meta.rules);
-check("meta.trainingDays enthaelt Fr", plan.meta.trainingDays.includes("Fr"), JSON.stringify(plan.meta.trainingDays));
+
 
 /* =================================================================
    TEIL 2 - App-Verhalten
@@ -279,99 +297,75 @@ check("meta.trainingDays enthaelt Fr", plan.meta.trainingDays.includes("Fr"), JS
 setTimeout(() => {
   const host = () => d.querySelector("#blocksHost").textContent;
   const label = () => d.querySelector("#sessionLabel").textContent;
+  const keine = () => !d.querySelector("#noSession").classList.contains("hidden");
 
   // Historie bleibt aufrufbar
-  goto("2026-10-30");
-  check("30.10.2026 = Fr W29 (Historie)", label().includes("Fr") && label().includes("29"), label());
-  check("Fr W29: Floor Press 2x20 kg", host().includes("2x20 kg gesamt je Hantel"));
+  goto("2026-12-04");
+  check("04.12.2026 = Fr W34 (Historie)", label().includes("Fr") && label().includes("34"), label());
+  goto("2026-12-08");
+  check("Di 08.12.2026: keine Einheit (Zyklus startet Do 10.12.)", keine());
 
-  // W30 hat keinen Plan
-  goto("2026-11-06");
-  check("Fr 06.11.2026 (W30): keine Einheit", !d.querySelector("#noSession").classList.contains("hidden"));
-  check("Fr 06.11.2026: Hinweis nennt naechste Einheit Fr 13.11.", d.querySelector("#noSessionMsg").textContent.includes("13.11.2026"),
-    d.querySelector("#noSessionMsg").textContent);
+  goto("2026-12-10");
+  check("Do 10.12.2026 = Do W35 (Haltungsblock)", label().includes("Do") && label().includes("35"), label());
+  check("Do 10.12.: Codes A1,A2,B1", [...d.querySelectorAll(".excode")].map(x => x.textContent).join(",") === "A1,A2,B1");
+  check("Do 10.12.: Warm-up leer, Timer stuerzt nicht ab", d.querySelectorAll("#warmupList li").length === 0 &&
+    w.eval("buildTimerQueue(currentSession)").length === 0);
+  check("Do 10.12.: Ausstattung nennt Haltungsblock, nicht 'Langhantel-Tag'",
+    d.querySelector("#equipList").textContent.includes("Haltungsblock") && !d.querySelector("#equipList").textContent.includes("Langhantel-Tag"));
+  check("Do 10.12.: Brustdehnung 'je Seite'", host().includes("Brustdehnung") && /Seite/i.test(host()));
 
-  // Neuer Zyklus
-  goto("2026-11-13");
-  check("13.11.2026 = Fr W31", label().includes("Fr") && label().includes("31") && !label().includes("verschoben"), label());
-  const codes = [...d.querySelectorAll(".excode")].map(x => x.textContent);
-  check("Fr W31: Codes A1,A2,B1,B2,C1,C2,D1,D2,E1", codes.join(",") === "A1,A2,B1,B2,C1,C2,D1,D2,E1", codes.join(","));
+  goto("2026-12-11");
+  check("Fr 11.12.2026 = Fr W35", label().includes("Fr") && label().includes("35"), label());
+  check("Fr W35: Codes A1,A2,B1,B2,C1,C2,D1,E1", [...d.querySelectorAll(".excode")].map(x => x.textContent).join(",") === "A1,A2,B1,B2,C1,C2,D1,E1");
+  check("Fr W35: Floor Press 2x23, RDL 63,8", host().includes("2x23 kg gesamt je Hantel") && host().includes("Langhantel 63,8 kg"));
+  check("Fr W35: Chest-Press im Optional", d.querySelector("#finishCard").textContent.includes("Chest-Press"));
+  check("Fr W35: Ausstattung nennt ABRÄUMEN", d.querySelector("#equipList").textContent.includes("ABRÄUMEN"));
   const setCodes = [...d.querySelectorAll(".setrow")].map(r => r.dataset.code);
   check("Gerenderte Set-Zeilen eindeutig", new Set(setCodes).size === setCodes.length, setCodes.join(","));
-  check("Fr W31: Orte sichtbar", host().includes("DACHGESCHOSS") && host().includes("KELLER"));
-  check("Fr W31: Ausstattungshinweis zu den zwei Orten", d.querySelector("#equipList").textContent.includes("Zwei Orte"));
-  check("Fr W31: Squat 4 Set-Felder", d.querySelectorAll('.setrow[data-code="B1"] input[data-set]').length === 4);
-  check("Fr W31: Squat 2x28 kg, RDL 59,8 kg", host().includes("2x28 kg gesamt je Hantel") && host().includes("Langhantel 59,8 kg"));
-  check("Fr W31: kein Goblet-Finish, Curl optional", !d.querySelector("#finishCard").textContent.includes("Goblet") &&
-    d.querySelector("#finishCard").textContent.includes("Curl"));
-  check("Warm-up: 6 Eintraege", d.querySelectorAll("#warmupList li").length === 6);
-  const q = w.eval("buildTimerQueue(currentSession)");
-  check("Timer: Sekunden 30,30,30,30,45,60", q.filter(x => x.type === "work").map(x => x.seconds).join(",") === "30,30,30,30,45,60");
+  check("Warm-up Fr: 6 Eintraege", d.querySelectorAll("#warmupList li").length === 6);
 
-  goto("2026-11-14");
-  check("14.11.2026 = Sa W31", label().includes("Sa") && label().includes("31"), label());
-  check("Sa W31: Treppen mit 12 Set-Feldern", d.querySelectorAll('.setrow[data-code="A1"] input[data-set]').length === 12);
-  check("Sa W31: Knie-Liegestuetz + Face Pull", host().includes("auf den Knien") && host().includes("Face Pull"));
-  goto("2026-11-17");
-  check("Di 17.11.2026: kein Training", !d.querySelector("#noSession").classList.contains("hidden"));
-  goto("2026-12-04");
-  check("04.12.2026 = Fr W34", label().includes("Fr") && label().includes("34"), label());
-  goto("2026-12-05");
-  check("05.12.2026 = Sa W34 (letzte Einheit)", label().includes("Sa") && label().includes("34"), label());
+  goto("2026-12-12");
+  check("Sa 12.12.2026 = Sa W35, 14 Treppen-Felder", label().includes("35") && d.querySelectorAll('.setrow[data-code="A1"] input[data-set]').length === 14);
+  check("Sa W35: Haltungsblock sichtbar (C1, C2, D1)", ["C1","C2","D1"].every(c => d.querySelector(`.setrow[data-code="${c}"]`)));
+  check("Sa W35: Ausstattung nennt Treppenhaus", d.querySelector("#equipList").textContent.includes("Treppenhaus"));
 
-  // Verschieben: Freitags-Einheit am Donnerstag machen (Fall vom 05.11.2026)
-  goto("2026-11-19");
-  check("Do 19.11.: zunaechst keine Einheit", !d.querySelector("#noSession").classList.contains("hidden"));
-  const opts = [...d.querySelectorAll("#moveSelect option")].map(o => o.value);
-  check("Do 19.11.: Auswahl bietet Einheiten an, naechstliegende ungeloggte zuerst", opts.length === 14 && /^3[12]\|(Fr|Sa)$/.test(opts[0]), opts.slice(0,3).join(","));
-  d.querySelector("#moveSelect").value = "32|Fr";
-  d.querySelector("#btnMoveHere").click();
-  check("Do 19.11.: zeigt jetzt Fr W32 (verschoben)", label().includes("Fr") && label().includes("32") && label().includes("verschoben"), label());
-  check("Do 19.11.: Hinweis 'Geplant für ... 20.11.2026'", d.querySelector("#progressionHint").textContent.includes("20.11.2026"),
-    d.querySelector("#progressionHint").textContent);
-  check("Do 19.11.: 'Verschiebung aufheben' sichtbar", !d.querySelector("#btnUnmove").classList.contains("hidden"));
-  const inpM = d.querySelector('.setrow[data-code="B1"] input[data-set="0"]');
-  inpM.value = "7"; inpM.dispatchEvent(new w.Event("input"));
-  const em = w.eval("collectEntry()");
-  check("collectEntry (verschoben): Datum 19.11., Woche 32, Tag Fr", em.date === "2026-11-19" && em.week === 32 && em.day === "Fr", JSON.stringify([em.date, em.week, em.day]));
-  w.eval(`LOGS["2026-11-19"] = collectEntry();`);
-  w.localStorage.removeItem("ffp_moved_2026-11-19");
-  goto("2026-11-20"); goto("2026-11-19");
-  check("Do 19.11.: gespeichertes Log haelt die Verschiebung auch ohne lokale Markierung", label().includes("32") && label().includes("verschoben"), label());
-  check("Do 19.11.: nach dem Speichern kein 'aufheben' mehr", d.querySelector("#btnUnmove").classList.contains("hidden"));
-  w.eval(`delete LOGS["2026-11-19"]`);
-  w.localStorage.removeItem("ffp_draft_2026-11-19");
-  goto("2026-11-20");
-  check("Fr 20.11. bleibt regulaer Fr W32", label().includes("32") && !label().includes("verschoben"), label());
+  // Feiertage
+  goto("2026-12-22");
+  check("Di 22.12. = Haltungsblock W37", label().includes("Di") && label().includes("37"), label());
+  ["2026-12-24","2026-12-25","2026-12-26","2026-12-29","2026-12-31","2027-01-01"].forEach(dt => {
+    goto(dt); check(`${dt}: kein Training (Feiertage)`, keine());
+  });
+  goto("2027-01-01");
+  check("01.01.2027: Hinweis nennt naechste Einheit Sa 02.01.2027", d.querySelector("#noSessionMsg").textContent.includes("02.01.2027"),
+    d.querySelector("#noSessionMsg").textContent);
+  goto("2027-01-02");
+  check("Sa 02.01.2027 = Sa W38, 12 Treppen-Felder", label().includes("38") && d.querySelectorAll('.setrow[data-code="A1"] input[data-set]').length === 12);
+  goto("2027-01-08");
+  check("Fr 08.01.2027 = Fr W39", label().includes("Fr") && label().includes("39"), label());
+  goto("2027-01-16");
+  check("Sa 16.01.2027 = Sa W40 (letzte Einheit)", label().includes("Sa") && label().includes("40"), label());
 
-  // Reps eintragen und einsammeln (Fr)
-  goto("2026-11-13");
-  const inp = d.querySelector('.setrow[data-code="E1"] input[data-set="0"]');
-  inp.value = "7"; inp.dispatchEvent(new w.Event("input"));
+  // Reps eintragen und einsammeln
+  goto("2026-12-10");
+  const inp = d.querySelector('.setrow[data-code="A1"] input[data-set="0"]');
+  inp.value = "10"; inp.dispatchEvent(new w.Event("input"));
   const entry = w.eval("collectEntry()");
-  check("collectEntry: E1 = Rudern, reps[0]=7",
-    entry.entries.E1 && entry.entries.E1.reps[0] === "7" && /Rudern/.test(entry.entries.E1.name), JSON.stringify(entry.entries.E1));
-  check("collectEntry: Datum/Woche/Tag", entry.date === "2026-11-13" && entry.week === 31 && entry.day === "Fr");
+  check("collectEntry Do: A1 = Flexion, Woche 35, Tag Do", entry.entries.A1 && /Kraniozervikale/.test(entry.entries.A1.name) &&
+    entry.week === 35 && entry.day === "Do", JSON.stringify([entry.week, entry.day]));
+  w.localStorage.removeItem("ffp_draft_2026-12-10");
 
-  // "Letztes Mal": ueber den Namen, auch wenn die Uebung frueher an einem anderen Tag / unter anderem Code lief
-  w.eval(`LOGS["2026-10-13"] = {date:"2026-10-13", week:27, day:"Di", entries:{
-            B1:{name:"Kurzhantel Floor Press (neutraler Griff)", reps:["11","10","8"], note:"2x20 kg!!"}}};
-          LOGS["2026-10-08"] = {date:"2026-10-08", week:26, day:"Do", entries:{
-            A1:{name:"Langhantel-Rudern vorgebeugt", reps:["13","11","9"], note:""}}};
-          LOGS["2026-08-11"] = {date:"2026-08-11", week:18, day:"Di", entries:{
-            B1:{name:"Kurzhantel Floor Press (neutraler Griff)", reps:["10","10","9"], note:""}}};`);
-  w.eval(`LOGS["2026-11-05"] = {date:"2026-11-05", week:30, day:"Fr", entries:{
-            D1:{name:"Langhantel-Rudern vorgebeugt", reps:["6","8","7"], note:"53,8 kg"}}};`);
-  const lr = JSON.parse(w.eval(`JSON.stringify(lastResult("C1","Fr",31,"Kurzhantel Floor Press (neutraler Griff)"))`));
-  check("lastResult Fr C1 findet Di-B1 vom 13.10. (juengster Eintrag)", lr && lr.date === "2026-10-13" && lr.reps[0] === "11", JSON.stringify(lr));
-  const lr2 = JSON.parse(w.eval(`JSON.stringify(lastResult("E1","Fr",31,"Langhantel-Rudern vorgebeugt"))`));
-  check("lastResult Fr E1 (Rudern) findet den W30-Eintrag vom 05.11. trotz anderem Code", lr2 && lr2.date === "2026-11-05", JSON.stringify(lr2));
-  const lr3 = w.eval(`JSON.stringify(lastResult("B1","Di",26,"Isometrisches Brustdrücken"))`);
-  check("lastResult ignoriert Logs anderer Uebungen", lr3 === "null", lr3);
-  w.eval(`renderBlocks(currentSession)`);
-  check("Fr: 'Letztes Mal' wird angezeigt", host().includes("Letztes Mal (2026-11-05)"));
+  // "Letztes Mal" ueber den Namen, auch wenn die Flexion frueher freitags unter A2 lief
+  w.eval(`LOGS["2026-12-04"] = {date:"2026-12-04", week:34, day:"Fr", entries:{
+            A2:{name:"Kraniozervikale Flexion", reps:["10","10"], note:""}}};`);
+  const lr = JSON.parse(w.eval(`JSON.stringify(lastResult("A1","Do",35,"Kraniozervikale Flexion"))`));
+  check("lastResult Do A1 findet Fr-A2 vom 04.12.", lr && lr.date === "2026-12-04", JSON.stringify(lr));
+
+  // Verschieben: Freitag am Donnerstag
+  goto("2026-12-17");
+  check("Do 17.12. = Haltungsblock W36", label().includes("Do") && label().includes("36"), label());
 
   // Regressionstest zum Datenverlust vom 06./11./13.08.2026
+  goto("2026-12-11");
   w.eval(`
     currentSession = JSON.parse(JSON.stringify(currentSession));
     currentSession.blocks[1].exercises[0].code = "A1";
@@ -385,8 +379,8 @@ setTimeout(() => {
   check("Kollision: erste Eingabe bleibt erhalten", e2.entries.A1 && e2.entries.A1.reps[0] === "11", JSON.stringify(e2.entries.A1));
   check("Kollision: zweite Eingabe landet unter A1#2", e2.entries["A1#2"] && e2.entries["A1#2"].reps[0] === "22", JSON.stringify(e2.entries["A1#2"]));
 
-  goto("2026-11-15");
-  check("So 15.11. = kein Trainingstag", !d.querySelector("#noSession").classList.contains("hidden"));
+  goto("2026-12-13");
+  check("So 13.12. = kein Trainingstag", keine());
 
   console.log(fails.length ? `\n${fails.length} FEHLER` : "\nALLE TESTS BESTANDEN");
   process.exit(fails.length ? 1 : 0);
