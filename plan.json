@@ -31,10 +31,10 @@
   "W34": "Klimmzug 3x8 mit 6 s. Treppen 14 (Vergleichsmessung). Liegestuetz 6 s. AUSWERTUNG mit Frank: Haben 6-8 Wdh. das Puste-Problem geloest? Squat-Decke 2x30 erreicht? Schulter rechts? Folgezyklus VOR Sa 05.12. bereitstellen.",
   "W35": "START DO 10.12.2026: Haltungsblock Di/Do (8 min) + Sa, Kraniozervikale Flexion jetzt 4x/Woche. Fr: Klimmzug 3x8/7 s, Squat 2x30 halten, Floor Press 2x23 (neu), Face Pull ORANGE, RDL 63,8, Rudern 54,8, Chest-Press optional. Sa: Treppen 14 (Vergleich zum 28.11.). BASISFOTO vor Fr 11.12. (Seitenansicht, fremd aufgenommen, Kamera Schulterhoehe, 2-3 m, C7 markiert).",
   "W36": "RDL 65,8 nur nach 8/8/8. Sonst alles wie W35. Treppen 14.",
-  "W37": "WEIHNACHTEN: nur Di 22.12. Haltungsblock. 23.-26.12. kein Training (Frank).",
+  "W37": "WEIHNACHTEN: Di 22.12. Haltungsblock. Die Freitagseinheit macht Frank am Sa 26. oder So 27.12. (in der App verschieben). Lasten nach Regel wie W36, Klimmzug 7 s.",
   "W38": "Di 29.12. bis Fr 01.01. kein Training (Frank). Sa 02.01.: Treppen 12 (Wiedereinstieg), Liegestuetz 5 s, Haltungsblock.",
-  "W39": "WIEDEREINSTIEG KRAFT nach drei Wochen: Lasten von W35, Klimmzug 6 s. Treppen 13.",
-  "W40": "Floor Press 2x24, RDL 65,8, Rudern 55,8 jeweils nur nach 8/8/8 in W39. Treppen 14 (Vergleich zu W35). KONTROLLFOTO wie das Basisfoto. AUSWERTUNG mit Frank: Haltungsblock durchgehalten? CVA-Vergleich Basisfoto/Kontrollfoto. Squat-Decke? Folgezyklus VOR Sa 16.01. bereitstellen."
+  "W39": "Nach 12-13 Tagen ohne Kraft: Last der letzten Einheit halten, nicht steigern. Klimmzug 7 s. Treppen 13.",
+  "W40": "Klimmzug 3x8 mit 8 s. Floor Press 2x24, RDL 65,8, Rudern 55,8 jeweils nur nach 8/8/8 in W39. Treppen 14 (Vergleich zu W35). KONTROLLFOTO wie das Basisfoto. AUSWERTUNG mit Frank: Haltungsblock durchgehalten? CVA-Vergleich Basisfoto/Kontrollfoto. Squat-Decke? Folgezyklus VOR Sa 16.01. bereitstellen."
  },
  "sessions": [
   {
@@ -2870,6 +2870,267 @@
    ]
   },
   {
+   "day": "Fr",
+   "week": 37,
+   "warmup": [
+    {
+     "name": "Cat-Camel",
+     "seconds": 30,
+     "perSide": false,
+     "note": ""
+    },
+    {
+     "name": "Band Pull-aparts",
+     "seconds": 30,
+     "perSide": false,
+     "note": "LILA, auf Schulterhoehe"
+    },
+    {
+     "name": "Glute Bridge",
+     "seconds": 30,
+     "perSide": false,
+     "note": ""
+    },
+    {
+     "name": "Bodyweight Squat",
+     "seconds": 30,
+     "perSide": false,
+     "note": ""
+    },
+    {
+     "name": "Physio 1 - Arme unter Bandspannung vor dem Koerper auf maximale Hoehe und wieder senken",
+     "seconds": 45,
+     "perSide": false,
+     "note": "intermittierend, PHYSIO-AUSNAHME von der 90-Grad-Regel"
+    },
+    {
+     "name": "Physio 2 - Seitlage links, rechter Arm 2 kg, Ellbogen 90 Grad angelegt, Aussenrotation langsam",
+     "seconds": 60,
+     "perSide": false,
+     "note": "ca. 10-12 Wdh. rechts"
+    }
+   ],
+   "blocks": [
+    {
+     "block": "Block 1",
+     "exercises": [
+      {
+       "code": "A1",
+       "name": "Klimmzug exzentrisch (nur ablassen)",
+       "sets": 3,
+       "targetReps": "8",
+       "perSide": false,
+       "detail": "",
+       "raw": "A1 Klimmzug exzentrisch (nur ablassen) 3x8",
+       "resistance": "Eigengewicht | 7 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen.",
+       "resistanceLabel": "Klimmzug",
+       "description": "Vom Physiotherapeuten am 28.08.2026 freigegeben, in derselben Logik wie die exzentrischen Liegestuetze: das Hochziehen faellt weg, nur das kontrollierte Ablassen bleibt. AUSFUEHRUNG: ueber einen Kasten oder Stuhl in die obere Position steigen - NICHT hochspringen, der Absprung ist eine unkontrollierte Ueberkopfbewegung. Oben kurz stabilisieren, Schulterblaetter nach hinten-unten ziehen (nicht in den Schultern haengen), dann 5 s gleichmaessig ablassen bis die Arme gestreckt sind. Absteigen, nicht abspringen. WICHTIG: Diese Uebung ist eine dokumentierte AUSNAHME von der 90-Grad-Regel - siehe Blatt Hinweise. Sie ist die erste Uebung seit Juli 2026, die den rechten Arm wieder ueber Kopf bringt. Bei gelber Ampel Saetze halbieren, bei roter Ampel raus und Physio fragen.",
+       "video": "",
+       "videoNote": ""
+      },
+      {
+       "code": "A2",
+       "name": "Kraniozervikale Flexion",
+       "sets": 2,
+       "targetReps": "10",
+       "perSide": false,
+       "detail": "je Wiederholung 10 s halten",
+       "raw": "A2 Kraniozervikale Flexion 2x10 - je Wiederholung 10 s halten",
+       "resistance": "flach gefaltetes Handtuch unter dem Kopf - so viele Lagen, bis Stirn und Kinn waagerecht liegen (Eigengewicht)",
+       "resistanceLabel": "Kraniozervikale Flexion",
+       "description": "Rueckenlage, Knie angestellt. KOPFHOEHE: flach gefaltetes Handtuch unter den Kopf, so viele Lagen, bis Stirn und Kinn waagerecht liegen (Neutralstellung wie im Testprotokoll nach Jull 2008). Tiefer ist NICHT schwerer: zu tief = Kinn zeigt zur Decke (Ueberstreckung), zu hoch = Hals schon gebeugt. Einmal per Seitenfoto pruefen. Langsames Nicken (\"Ja\"-Bewegung), als wuerde der Hinterkopf auf der Unterlage nach oben gleiten - der Kopf bleibt liegen und wird NICHT abgehoben (Abheben aktiviert die oberflaechlichen Beuger). 10 s halten, 10 Wiederholungen, 2 Saetze. KONTROLLE: zwei Finger seitlich am Hals auf den M. sternocleidomastoideus - der darf sich nicht anspannen. Ziel: tiefe Halsbeuger (M. longus colli und longus capitis). AB W35 4x/Woche (Di, Do, Fr, Sa) als Teil des Haltungsblocks gegen Kopfvorhaltung (Ziel Optik). Steigerung laut Protokoll ueber Druckstufen mit einer Druckmanschette (22 -> 30 mmHg), nicht ueber die Kopfhoehe. EVIDENZ: Uebungsprogramme verbessern den kraniovertebralen Winkel um wenige Grad (Meta-Analyse Xing 2026: +3,38 Grad; Evidenzsicherheit niedrig bis moderat). Ob das optisch sichtbar ist, ist nicht untersucht. Schulterunbedenklich.",
+       "video": "https://www.youtube.com/watch?v=RL2e2gRmtIM",
+       "videoNote": ""
+      }
+     ],
+     "pause": "Pause ~10s",
+     "note": "ORT: DACHGESCHOSS. Danach einmal in den Keller - der Rest der Einheit laeuft dort. KOPFHOEHE bei A2: Handtuchlagen, bis Stirn und Kinn waagerecht liegen. BRUST RECHTS: Schmerz hoechstens 3/10 und am naechsten Morgen wieder auf Ausgangsniveau - sonst Satz beenden. ALTERNIEREND als EIN Block: Satz A1, dann ein Satz A2 zur Erholung, Satz A1, Satz A2, Satz A1. Pause ~10s (die Erholung IST der Satz der Gegenuebung)",
+     "resistance": [
+      {
+       "label": "Klimmzug",
+       "value": "Eigengewicht | 7 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen."
+      },
+      {
+       "label": "Kraniozervikale Flexion",
+       "value": "flach gefaltetes Handtuch unter dem Kopf - so viele Lagen, bis Stirn und Kinn waagerecht liegen (Eigengewicht)"
+      }
+     ]
+    },
+    {
+     "block": "Block 2",
+     "exercises": [
+      {
+       "code": "B1",
+       "name": "Kurzhantel-Squat (Koffergriff)",
+       "sets": 4,
+       "targetReps": "6-8",
+       "perSide": false,
+       "detail": "",
+       "raw": "B1 Kurzhantel-Squat (Koffergriff) 4x6-8",
+       "resistance": "2x30 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 2x2) | 4 s exzentrisch | ZUGHILFEN | + Gewichtsweste 15 kg (fuer Block 2 anlegen)",
+       "resistanceLabel": "Kurzhantel-Squat",
+       "description": "Kurzhanteln links und rechts neben dem Körper hängen lassen (Koffergriff), Füße schulterbreit, Zehen leicht nach außen. Kontrolliert so tief absteigen, wie es schmerzfrei geht, Knie in Richtung Zehen, Rücken neutral. Aus den Fersen hochdrücken. ERSETZT den Bulgarian Split Squat: beidbeinig, dadurch halbe Zeit und deutlich weniger Ermüdung vor dem Kendo. Die Schulter ist unbeteiligt - die Arme hängen einfach. Ab 2x28 kg mit ZUGHILFEN, damit der Griff nicht vor den Beinen aufgibt.",
+       "video": "",
+       "videoNote": ""
+      },
+      {
+       "code": "B2",
+       "name": "Band Lateral Raise (bis ~80°)",
+       "sets": 3,
+       "targetReps": "12-15",
+       "perSide": false,
+       "detail": "",
+       "raw": "B2 Band Lateral Raise (bis ~80°) 3x12-15",
+       "resistance": "Band GELB (30-50 lbs) | 3 s exzentrisch, Stopp bei ca. 80 Grad | Gewichtsweste 15 kg anbehalten (kein An- und Ausziehen im Paar). Schulter-Ampel nicht gruen -> zurueck auf TUERKIS",
+       "resistanceLabel": "Seitheben",
+       "description": "BAND: siehe Widerstandsangabe der Woche (Oktober: TUERKIS in W26, GELB ab W27). Auf das Band stellen, Arme leicht gebeugt seitlich anheben, STOPP bei ~80° (knapp unter Schulterhöhe), 2s halten, langsam ablassen. Moderat bleiben – Ziel ist der Aufbau der seitlichen Schultermuskulatur im schmerzfreien Bereich, ohne die 90°-Grenze zu reizen.",
+       "video": "https://www.youtube.com/watch?v=gfEyrmxbCbw",
+       "videoNote": ""
+      }
+     ],
+     "pause": "Pause ~45s",
+     "note": "ORT: KELLER. Gewichtsweste 15 kg fuer den ganzen Block anlegen (dasselbe Westengewicht wie am Samstag). Pause ~45s",
+     "resistance": [
+      {
+       "label": "Kurzhantel-Squat",
+       "value": "2x30 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 2x2) | 4 s exzentrisch | ZUGHILFEN | + Gewichtsweste 15 kg (fuer Block 2 anlegen)"
+      },
+      {
+       "label": "Seitheben",
+       "value": "Band GELB (30-50 lbs) | 3 s exzentrisch, Stopp bei ca. 80 Grad | Gewichtsweste 15 kg anbehalten (kein An- und Ausziehen im Paar). Schulter-Ampel nicht gruen -> zurueck auf TUERKIS"
+      }
+     ]
+    },
+    {
+     "block": "Block 3",
+     "exercises": [
+      {
+       "code": "C1",
+       "name": "Kurzhantel Floor Press (neutraler Griff)",
+       "sets": 3,
+       "targetReps": "6-8",
+       "perSide": false,
+       "detail": "",
+       "raw": "C1 Kurzhantel Floor Press (neutraler Griff) 3x6-8",
+       "resistance": "2x23 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 1x0,5) | 3 s exzentrisch | Weste AUS",
+       "resistanceLabel": "Kurzhantel Floor Press",
+       "description": "Last: massgeblich ist die Widerstandsangabe der Woche. Rückenlage, Knie angestellt, in jeder Hand eine Kurzhantel mit neutralem Griff (Handflächen zueinander) über der Brust ausdrücken, Ellbogen ~45° vom Körper. Langsam ablassen, bis der Trizeps den Boden berührt – der Boden begrenzt die Bewegung und schützt das AC-Gelenk – kurz pausieren, dann hochdrücken. Ersetzt den KB Floor Press: Die Kurzhantel-Last liegt zentriert über der Handwurzel, das Handgelenk bleibt gerade (KB-Version war fürs Handgelenk schmerzhaft). Brust-/Trizeps-Hauptübung, 1x pro Woche (Di).",
+       "video": "https://www.youtube.com/watch?v=rs05AtccEhg",
+       "videoNote": ""
+      },
+      {
+       "code": "C2",
+       "name": "Band Face Pull",
+       "sets": 3,
+       "targetReps": "12-20",
+       "perSide": false,
+       "detail": "",
+       "raw": "C2 Band Face Pull 3x12-20",
+       "resistance": "Band ORANGE (40-80 lbs) | Ellbogen auf Schulterhoehe, nicht hoeher",
+       "resistanceLabel": "Face Pull",
+       "description": "BAND: ORANGE (40-80 lbs) seit W35 - mit ROT konntest du kaum sauber stehen (13.11.), DUNKELGRUEN ist noch staerker. Steigerung ueber den Abstand zum Anker. Band auf etwa Schulterhoehe verankern (Klimmzugstange, Tueranker). Beide Griffe fassen, Arme gestreckt nach vorn. Das Band zum Gesicht ziehen, dabei die ELLBOGEN NACH AUSSEN fuehren, Schulterblaetter nach hinten-unten. Die Ellbogen bleiben auf Schulterhoehe und gehen NICHT darueber - damit ist die 90-Grad-Regel eingehalten. Am Endpunkt kurz halten, langsam zurueck. WARUM DIESE UEBUNG: hintere Schulter und obere Ruecken-/Schulterblattmuskulatur. Die Bewegung ist horizontale ABduktion - also das Gegenteil des Musters, das das ACG reizt (horizontale Adduktion, Arm quer vor dem Koerper). Der einzige Schulterreiz im Plan, der die Arthrose eher entlastet.",
+       "video": "",
+       "videoNote": ""
+      }
+     ],
+     "pause": "Pause ~45s",
+     "note": "Vorher Weste AUSZIEHEN und die Kurzhanteln umstecken (30 -> 23 kg: je Seite die zwei 2-kg-Scheiben ab, eine 0,5-kg-Scheibe dazu). BRUST RECHTS: Schmerz hoechstens 3/10 und am naechsten Morgen wieder auf Ausgangsniveau - sonst Satz beenden. SCHULTER RECHTS: Ampel gelb -> zurueck auf 2x21 kg. Pause ~45s",
+     "resistance": [
+      {
+       "label": "Kurzhantel Floor Press",
+       "value": "2x23 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 1x0,5) | 3 s exzentrisch | Weste AUS"
+      },
+      {
+       "label": "Face Pull",
+       "value": "Band ORANGE (40-80 lbs) | Ellbogen auf Schulterhoehe, nicht hoeher"
+      }
+     ]
+    },
+    {
+     "block": "Block 4",
+     "exercises": [
+      {
+       "code": "D1",
+       "name": "Langhantel Romanian Deadlift",
+       "sets": 3,
+       "targetReps": "6-8",
+       "perSide": false,
+       "detail": "",
+       "raw": "D1 Langhantel Romanian Deadlift 3x6-8",
+       "resistance": "Langhantel 65,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2 + 2x0,5) | ZUGHILFEN, 3 s exzentrisch | NUR wenn in W36 schon 65,8 gelaufen ist oder 63,8 mit 8/8/8 - sonst 63,8 (je Seite 1x10 + 2x5 + 4x2)",
+       "resistanceLabel": "RDL",
+       "description": "Hüfte nach hinten, Rücken neutral, Beinbeuger laden, Hüfte nach vorn strecken. Jetzt mit Langhantel bis 45,8 kg statt Kettlebell (KB-Version war zu leicht). Video getauscht am 16.08.2026: das alte zeigte die Kettlebell-Variante.",
+       "video": "https://www.youtube.com/watch?v=xgusDooVfKU",
+       "videoNote": ""
+      }
+     ],
+     "pause": "Pause ~45s",
+     "note": "Vorher die Kurzhanteln ABRAEUMEN und die Langhantel auf das RDL-Gewicht laden - die Scheiben werden gebraucht. Pause ~45s",
+     "resistance": [
+      {
+       "label": "RDL",
+       "value": "Langhantel 65,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2 + 2x0,5) | ZUGHILFEN, 3 s exzentrisch | NUR wenn in W36 schon 65,8 gelaufen ist oder 63,8 mit 8/8/8 - sonst 63,8 (je Seite 1x10 + 2x5 + 4x2)"
+      }
+     ]
+    },
+    {
+     "block": "Block 5",
+     "exercises": [
+      {
+       "code": "E1",
+       "name": "Langhantel-Rudern vorgebeugt",
+       "sets": 3,
+       "targetReps": "6-8",
+       "perSide": false,
+       "detail": "",
+       "raw": "E1 Langhantel-Rudern vorgebeugt 3x6-8",
+       "resistance": "Langhantel 54,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 1x5 + 4x2 + 1x0,5) | 3 s hoch, 3 s exzentrisch",
+       "resistanceLabel": "Langhantel-Rudern",
+       "description": "Hüftbreiter Stand, Langhantel im Obergriff. Hüfte nach hinten schieben (Hip Hinge), Oberkörper ~45° oder tiefer, Rücken neutral, Rumpf fest. Die Stange zum Bauchnabel ziehen, Ellbogen nah am Körper, Schulterblätter nach hinten-unten; langsam ablassen, kein Schwung. Schwere beidarmige Zugübung als Ergänzung zum einarmigen KB-Rudern – Arme bleiben unter 90°. Stand 17.09.2026: 49,8 kg -> 13/11/8.",
+       "video": "https://www.youtube.com/watch?v=rqTOAM8WoeM",
+       "videoNote": ""
+      }
+     ],
+     "pause": "Pause ~45s",
+     "note": "Vorher die Langhantel vom RDL- auf das Rudergewicht umbauen (Aufteilung siehe Widerstand). Pause ~45s",
+     "resistance": [
+      {
+       "label": "Langhantel-Rudern",
+       "value": "Langhantel 54,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 1x5 + 4x2 + 1x0,5) | 3 s hoch, 3 s exzentrisch"
+      }
+     ]
+    }
+   ],
+   "finish": null,
+   "optional": {
+    "text": "Band-Chest-Press stehend beidarmig 3x10-15 (3 s vor, 3 s zurueck) und/oder Band-Bizeps-Curl 2x12-15 (5 s ablassen).",
+    "resistance": "Chest-Press: Band ROT (50-125 lbs), verankert | Curl: Band DUNKELGRUEN (60-170 lbs)"
+   },
+   "equipment": [
+    {
+     "gerät": "Kurzhanteln",
+     "items": [
+      "2x23 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 1x0,5) | 3 s exzentrisch | Weste AUS (Kurzhantel Floor Press)",
+      "2x30 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 2x2) | 4 s exzentrisch | ZUGHILFEN | + Gewichtsweste 15 kg (fuer Block 2 anlegen) (Kurzhantel-Squat)"
+     ]
+    },
+    {
+     "gerät": "Langhantel",
+     "items": [
+      "Langhantel 54,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 1x5 + 4x2 + 1x0,5) | 3 s hoch, 3 s exzentrisch (Langhantel-Rudern)",
+      "Langhantel 65,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2 + 2x0,5) | ZUGHILFEN, 3 s exzentrisch | NUR wenn in W36 schon 65,8 gelaufen ist oder 63,8 mit 8/8/8 - sonst 63,8 (je Seite 1x10 + 2x5 + 4x2) (RDL)"
+     ]
+    },
+    {
+     "gerät": "Bänder",
+     "items": [
+      "Band GELB (30-50 lbs) | 3 s exzentrisch, Stopp bei ca. 80 Grad | Gewichtsweste 15 kg anbehalten (kein An- und Ausziehen im Paar). Schulter-Ampel nicht gruen -> zurueck auf TUERKIS (Seitheben)",
+      "Band ORANGE (40-80 lbs) | Ellbogen auf Schulterhoehe, nicht hoeher (Face Pull)"
+     ]
+    }
+   ]
+  },
+  {
    "day": "Sa",
    "week": 38,
    "warmup": [
@@ -3293,7 +3554,7 @@
        "perSide": false,
        "detail": "",
        "raw": "A1 Klimmzug exzentrisch (nur ablassen) 3x8",
-       "resistance": "Eigengewicht | 6 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen.",
+       "resistance": "Eigengewicht | 7 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen.",
        "resistanceLabel": "Klimmzug",
        "description": "Vom Physiotherapeuten am 28.08.2026 freigegeben, in derselben Logik wie die exzentrischen Liegestuetze: das Hochziehen faellt weg, nur das kontrollierte Ablassen bleibt. AUSFUEHRUNG: ueber einen Kasten oder Stuhl in die obere Position steigen - NICHT hochspringen, der Absprung ist eine unkontrollierte Ueberkopfbewegung. Oben kurz stabilisieren, Schulterblaetter nach hinten-unten ziehen (nicht in den Schultern haengen), dann 5 s gleichmaessig ablassen bis die Arme gestreckt sind. Absteigen, nicht abspringen. WICHTIG: Diese Uebung ist eine dokumentierte AUSNAHME von der 90-Grad-Regel - siehe Blatt Hinweise. Sie ist die erste Uebung seit Juli 2026, die den rechten Arm wieder ueber Kopf bringt. Bei gelber Ampel Saetze halbieren, bei roter Ampel raus und Physio fragen.",
        "video": "",
@@ -3319,7 +3580,7 @@
      "resistance": [
       {
        "label": "Klimmzug",
-       "value": "Eigengewicht | 6 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen."
+       "value": "Eigengewicht | 7 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen."
       },
       {
        "label": "Kraniozervikale Flexion",
@@ -3428,7 +3689,7 @@
        "perSide": false,
        "detail": "",
        "raw": "D1 Langhantel Romanian Deadlift 3x6-8",
-       "resistance": "Langhantel 63,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2) | ZUGHILFEN, 3 s exzentrisch",
+       "resistance": "Langhantel 63,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2) | ZUGHILFEN, 3 s exzentrisch | oder 65,8, falls am 26./27.12. schon 65,8 gelaufen - Last der letzten Einheit halten, nicht steigern",
        "resistanceLabel": "RDL",
        "description": "Hüfte nach hinten, Rücken neutral, Beinbeuger laden, Hüfte nach vorn strecken. Jetzt mit Langhantel bis 45,8 kg statt Kettlebell (KB-Version war zu leicht). Video getauscht am 16.08.2026: das alte zeigte die Kettlebell-Variante.",
        "video": "https://www.youtube.com/watch?v=xgusDooVfKU",
@@ -3440,7 +3701,7 @@
      "resistance": [
       {
        "label": "RDL",
-       "value": "Langhantel 63,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2) | ZUGHILFEN, 3 s exzentrisch"
+       "value": "Langhantel 63,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2) | ZUGHILFEN, 3 s exzentrisch | oder 65,8, falls am 26./27.12. schon 65,8 gelaufen - Last der letzten Einheit halten, nicht steigern"
       }
      ]
     },
@@ -3489,7 +3750,7 @@
      "gerät": "Langhantel",
      "items": [
       "Langhantel 54,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 1x5 + 4x2 + 1x0,5) | 3 s hoch, 3 s exzentrisch (Langhantel-Rudern)",
-      "Langhantel 63,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2) | ZUGHILFEN, 3 s exzentrisch (RDL)"
+      "Langhantel 63,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2) | ZUGHILFEN, 3 s exzentrisch | oder 65,8, falls am 26./27.12. schon 65,8 gelaufen - Last der letzten Einheit halten, nicht steigern (RDL)"
      ]
     },
     {
@@ -3925,7 +4186,7 @@
        "perSide": false,
        "detail": "",
        "raw": "A1 Klimmzug exzentrisch (nur ablassen) 3x8",
-       "resistance": "Eigengewicht | 7 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen.",
+       "resistance": "Eigengewicht | 8 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen.",
        "resistanceLabel": "Klimmzug",
        "description": "Vom Physiotherapeuten am 28.08.2026 freigegeben, in derselben Logik wie die exzentrischen Liegestuetze: das Hochziehen faellt weg, nur das kontrollierte Ablassen bleibt. AUSFUEHRUNG: ueber einen Kasten oder Stuhl in die obere Position steigen - NICHT hochspringen, der Absprung ist eine unkontrollierte Ueberkopfbewegung. Oben kurz stabilisieren, Schulterblaetter nach hinten-unten ziehen (nicht in den Schultern haengen), dann 5 s gleichmaessig ablassen bis die Arme gestreckt sind. Absteigen, nicht abspringen. WICHTIG: Diese Uebung ist eine dokumentierte AUSNAHME von der 90-Grad-Regel - siehe Blatt Hinweise. Sie ist die erste Uebung seit Juli 2026, die den rechten Arm wieder ueber Kopf bringt. Bei gelber Ampel Saetze halbieren, bei roter Ampel raus und Physio fragen.",
        "video": "",
@@ -3951,7 +4212,7 @@
      "resistance": [
       {
        "label": "Klimmzug",
-       "value": "Eigengewicht | 7 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen."
+       "value": "Eigengewicht | 8 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen."
       },
       {
        "label": "Kraniozervikale Flexion",
