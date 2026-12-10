@@ -2804,6 +2804,45 @@
    },
    "sessionNote": "Nach 1:03 h Training beendet",
    "savedAt": "2026-12-04T16:25:40.492Z"
+  },
+  "2026-12-10": {
+   "date": "2026-12-10",
+   "week": 35,
+   "day": "Do",
+   "entries": {
+    "A1": {
+     "name": "Kraniozervikale Flexion",
+     "target": "2x10",
+     "resistance": "flach gefaltetes Handtuch unter dem Kopf - so viele Lagen, bis Stirn und Kinn waagerecht liegen (Eigengewicht)",
+     "reps": [
+      "10",
+      "10"
+     ],
+     "note": ""
+    },
+    "A2": {
+     "name": "Nackenstrecker-Dehnung",
+     "target": "2x1",
+     "resistance": "sitzend, Kinn erst zurueck, dann Kopf nach vorn neigen | nur bis leichtes Ziehen, KEINE Haende hinter dem Kopf (rechter Arm waere ueber 90 Grad), hoechstens die linke Hand",
+     "reps": [
+      "1",
+      "2"
+     ],
+     "note": ""
+    },
+    "B1": {
+     "name": "Brustdehnung im Tuerrahmen",
+     "target": "2x1/Seite",
+     "resistance": "Tuerrahmen, einseitig, Ellbogen UNTER Schulterhoehe | nur bis leichtes Ziehen, rechts nach Schmerz-Ampel",
+     "reps": [
+      "1",
+      "2"
+     ],
+     "note": ""
+    }
+   },
+   "sessionNote": "",
+   "savedAt": "2026-12-10T20:38:43.819Z"
   }
  }
 }
