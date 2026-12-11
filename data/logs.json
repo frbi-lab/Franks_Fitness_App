@@ -2843,6 +2843,81 @@
    },
    "sessionNote": "",
    "savedAt": "2026-12-10T20:38:43.819Z"
+  },
+  "2026-12-11": {
+   "date": "2026-12-11",
+   "week": 35,
+   "day": "Fr",
+   "entries": {
+    "A1": {
+     "name": "Klimmzug exzentrisch (nur ablassen)",
+     "target": "3x8",
+     "resistance": "Eigengewicht | 7 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen.",
+     "reps": [
+      "8",
+      "8",
+      "8"
+     ],
+     "note": "7s"
+    },
+    "A2": {
+     "name": "Kraniozervikale Flexion",
+     "target": "2x10",
+     "resistance": "flach gefaltetes Handtuch unter dem Kopf - so viele Lagen, bis Stirn und Kinn waagerecht liegen (Eigengewicht)",
+     "reps": [
+      "10",
+      "10"
+     ],
+     "note": "Berechnest du wirklich für jeden Durchgang mindestens 150 Sekunden?"
+    },
+    "B1": {
+     "name": "Kurzhantel-Squat (Koffergriff)",
+     "target": "4x6-8",
+     "resistance": "2x30 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 2x2) | 4 s exzentrisch | ZUGHILFEN | + Gewichtsweste 15 kg (fuer Block 2 anlegen)",
+     "reps": [
+      "9",
+      "8",
+      "8",
+      "8"
+     ],
+     "note": "4s"
+    },
+    "B2": {
+     "name": "Band Lateral Raise (bis ~80°)",
+     "target": "3x12-15",
+     "resistance": "Band GELB (30-50 lbs) | 3 s exzentrisch, Stopp bei ca. 80 Grad | Gewichtsweste 15 kg anbehalten (kein An- und Ausziehen im Paar). Schulter-Ampel nicht gruen -> zurueck auf TUERKIS",
+     "reps": [
+      "14",
+      "13",
+      "12"
+     ],
+     "note": ""
+    },
+    "C1": {
+     "name": "Kurzhantel Floor Press (neutraler Griff)",
+     "target": "3x6-8",
+     "resistance": "2x23 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 1x0,5) | 3 s exzentrisch | Weste AUS",
+     "reps": [
+      "6",
+      "7",
+      "6"
+     ],
+     "note": ""
+    },
+    "C2": {
+     "name": "Band Face Pull",
+     "target": "3x12-20",
+     "resistance": "Band ORANGE (40-80 lbs) | Ellbogen auf Schulterhoehe, nicht hoeher | einen halben Schritt weiter vom Anker als am 04.12.",
+     "reps": [
+      "20",
+      "20",
+      ""
+     ],
+     "note": ""
+    }
+   },
+   "sessionNote": "Stopped after 58 min due to risk of injury",
+   "savedAt": "2026-12-11T17:27:16.750Z"
   }
  }
 }
