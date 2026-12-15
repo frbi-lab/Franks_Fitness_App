@@ -2926,6 +2926,45 @@
    "entries": {},
    "sessionNote": "ERSATZ fuer Sa 12.12. (W35): Treppe am Sa 12. und So 13.12. nicht moeglich (Gaeste). Stattdessen am So 13.12. Ergometer, Programm 'Sportiv', Spitzen 200 W. Polar: 39:51, Oe HF 144, Min 110, Max ca. 167 (aus der Kurve geschaetzt). Zonen (Basis 178): Z5 2:14, Z4 21:37, Z3 14:34, Z2 1:26 -> Z4+Z5 23:51. Liegestuetz exzentrisch und Haltungsblock entfallen. Von Claude nachgetragen am 13.12.2026.",
    "savedAt": "2026-12-13T17:30:00.000Z"
+  },
+  "2026-12-15": {
+   "date": "2026-12-15",
+   "week": 36,
+   "day": "Di",
+   "entries": {
+    "A1": {
+     "name": "Kraniozervikale Flexion",
+     "target": "2x10",
+     "resistance": "flach gefaltetes Handtuch unter dem Kopf - so viele Lagen, bis Stirn und Kinn waagerecht liegen (Eigengewicht)",
+     "reps": [
+      "10",
+      "10"
+     ],
+     "note": ""
+    },
+    "A2": {
+     "name": "Nackenstrecker-Dehnung",
+     "target": "2x1",
+     "resistance": "sitzend, Kinn erst zurueck, dann Kopf nach vorn neigen | nur bis leichtes Ziehen, KEINE Haende hinter dem Kopf (rechter Arm waere ueber 90 Grad), hoechstens die linke Hand",
+     "reps": [
+      "30",
+      "30"
+     ],
+     "note": ""
+    },
+    "B1": {
+     "name": "Brustdehnung im Tuerrahmen",
+     "target": "2x1/Seite",
+     "resistance": "Tuerrahmen, einseitig, Ellbogen UNTER Schulterhoehe | nur bis leichtes Ziehen, rechts nach Schmerz-Ampel",
+     "reps": [
+      "20/20",
+      "20/20"
+     ],
+     "note": ""
+    }
+   },
+   "sessionNote": "",
+   "savedAt": "2026-12-15T17:25:18.306Z"
   }
  }
 }
