@@ -3134,6 +3134,91 @@
    },
    "sessionNote": "",
    "savedAt": "2026-12-18T14:51:01.941Z"
+  },
+  "2026-12-28": {
+   "date": "2026-12-28",
+   "week": 37,
+   "day": "Fr",
+   "entries": {
+    "A1": {
+     "name": "Klimmzug exzentrisch (nur ablassen)",
+     "target": "3x8",
+     "resistance": "Eigengewicht | 7 s kontrolliert ablassen, KEIN Hochziehen. Ueber den Kasten in die Startposition steigen - NICHT hochspringen. Oben kurz stabilisieren, langsam ablassen, absteigen.",
+     "reps": [
+      "8",
+      "8",
+      "8"
+     ],
+     "note": "7s"
+    },
+    "A2": {
+     "name": "Kraniozervikale Flexion",
+     "target": "2x10",
+     "resistance": "flach gefaltetes Handtuch unter dem Kopf - so viele Lagen, bis Stirn und Kinn waagerecht liegen (Eigengewicht)",
+     "reps": [
+      "10",
+      "10"
+     ],
+     "note": ""
+    },
+    "B2": {
+     "name": "Band Lateral Raise (bis ~80°)",
+     "target": "3x12-15",
+     "resistance": "Band GELB (30-50 lbs) | 3 s exzentrisch, Stopp bei ca. 80 Grad | Gewichtsweste 15 kg anbehalten (kein An- und Ausziehen im Paar). Schulter-Ampel nicht gruen -> zurueck auf TUERKIS",
+     "reps": [
+      "15",
+      "14",
+      "14"
+     ],
+     "note": "C2:"
+    },
+    "C1": {
+     "name": "Kurzhantel Floor Press (neutraler Griff)",
+     "target": "3x6-8",
+     "resistance": "2x23 kg gesamt je Hantel (Stange 2 kg + je Seite 2x5 + 1x0,5) | 3 s exzentrisch | Weste AUS",
+     "reps": [
+      "8",
+      "7",
+      "7"
+     ],
+     "note": "D1; R2 u. 3 mit 22 kg, kam sonst nicht in Ausgangsstellung 🤷🏽‍♂️"
+    },
+    "C2": {
+     "name": "Band Face Pull",
+     "target": "3x12-20",
+     "resistance": "Band ORANGE (40-80 lbs) | Ellbogen auf Schulterhoehe, nicht hoeher",
+     "reps": [
+      "20",
+      "20",
+      "20"
+     ],
+     "note": "B2"
+    },
+    "D1": {
+     "name": "Langhantel Romanian Deadlift",
+     "target": "3x6-8",
+     "resistance": "Langhantel 65,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 2x5 + 4x2 + 2x0,5) | ZUGHILFEN, 3 s exzentrisch | NUR wenn in W36 schon 65,8 gelaufen ist oder 63,8 mit 8/8/8 - sonst 63,8 (je Seite 1x10 + 2x5 + 4x2)",
+     "reps": [
+      "9",
+      "8",
+      "6"
+     ],
+     "note": "B1 mit 65,8 kg"
+    },
+    "E1": {
+     "name": "Langhantel-Rudern vorgebeugt",
+     "target": "3x6-8",
+     "resistance": "Langhantel 54,8 kg gesamt (Stange 7,8 kg + je Seite 1x10 + 1x5 + 4x2 + 1x0,5) | 3 s hoch, 3 s exzentrisch",
+     "reps": [
+      "7",
+      "5",
+      "5"
+     ],
+     "note": "C1: 3s hoch/runter"
+    }
+   },
+   "sessionNote": "",
+   "savedAt": "2026-12-28T16:51:05.982Z"
   }
  }
 }
